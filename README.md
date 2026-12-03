@@ -123,8 +123,8 @@ Built an **offline-first Progressive Web App (PWA) and FastAPI serverless medica
 <div align="center">
 
 <p>
-  <img src="https://github-readme-stats.vercel.app/api?username=rencelibrando&show_icons=true&title_color=228B22&text_color=E6EDF3&icon_color=228B22&bg_color=0D1117&hide_border=true" alt="GitHub Stats" height="175" />&nbsp;
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=rencelibrando&layout=compact&title_color=228B22&text_color=E6EDF3&bg_color=0D1117&hide_border=true&langs_count=8" alt="Top Languages" height="175" />
+  <img src="./profile/stats.svg" alt="GitHub Stats" height="175" />&nbsp;
+  <img src="./profile/top-langs.svg" alt="Top Languages" height="175" />
 </p>
 
 <p>
