@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://github.com/rencelibrando">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=18&pause=1200&color=228B22&center=true&vCenter=true&width=760&height=36&lines=AI+RAG+%26+Fine-Tuned+LLMs+%7C+Full-Stack+Web+%7C+Kotlin+Multiplatform;NASA+Space+Apps+Challenge+2026+%7C+Thesis%3A+CIVIL-LEX;Build+with+intent.+Ship+with+impact." alt="Typing tagline" />
+    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=18&pause=1200&color=228B22&center=true&vCenter=true&width=760&height=36&lines=AI+RAG+%26+Fine-Tuned+LLMs+%7C+Full-Stack+Web+%7C+Kotlin+Multiplatform;Current+Focus%3A+VectraForge+RAG-as-a-Service+%7C+Thesis%3A+CIVIL-LEX+%7C+NASA+Space+Apps+2026;Build+with+intent.+Ship+with+impact." alt="Typing tagline" />
   </a>
 </p>
 
@@ -27,6 +27,7 @@
 I build end-to-end systems across **AI/RAG pipelines**, **full-stack web**, and **cross-platform mobile/desktop** — from low-latency FastAPI/Express microservices and `pgvector` retrieval to native Kotlin and Compose Multiplatform clients.
 
 - **Thesis (`CIVIL-LEX`):** Grounded RAG over Philippine civil law (RA 386 & EO 209) paired with a fine-tuned LLM (`civilex-gemma-4-e4b`) and custom dataset (`civil-code-phil`).
+- **Current Focus (`VectraForge`):** Building a multi-tenant B2B RAG-as-a-Service platform with workspace RBAC, multi-dimension `pgvector` hybrid retrieval, and event-driven ingestion on a Hexagonal Ports & Adapters architecture.
 - **Hackathon (`NASA Space Apps 2026`):** Co-built **BioTelemetry**, an offline-first spaceflight crew health PWA and FastAPI medical edge platform.
 - **Looking for:** Software Engineering / AI Engineering internships focused on backends, retrieval systems, or mobile/desktop products.
 
@@ -97,6 +98,7 @@ I build end-to-end systems across **AI/RAG pipelines**, **full-stack web**, and 
 | Project | Summary | Core Stack |
 | :--- | :--- | :--- |
 | [**CIVIL-LEX**](https://github.com/rencelibrando/civilex-thesis)<br>*(Thesis)* · [Model](https://huggingface.co/renzzyyy1028/civilex-gemma-4-e4b) · [Dataset](https://huggingface.co/datasets/renzzyyy1028/civil-code-phil) | **Philippine Civil-Law AI Assistant** — Dual-track legal AI combining hybrid RAG (`pgvector` HNSW + GIN FTS + RRF), Taglish query expansion, NLI verification, and a fine-tuned Gemma model across a 3-tier SSE microservice. | Next.js, TypeScript, Express, FastAPI, Supabase (`pgvector`), PyTorch |
+| [**VectraForge**](https://github.com/rencelibrando/VectraForge)<br>*(Current Focus)* | **Multi-Tenant RAG-as-a-Service Platform** — B2B knowledge base platform with RBAC workspaces enforced by PostgreSQL RLS, multi-dimension `pgvector` HNSW hybrid search (RRF + GIN FTS), a 27-model embedding catalog, 9 document parsers, and a durable `SKIP LOCKED` ingestion worker behind a Hexagonal Ports & Adapters architecture. | Next.js 16, TypeScript, Express 5, FastAPI, Supabase (`pgvector`), PostgreSQL 17 |
 | [**BioTelemetry**](https://github.com/rencelibrando/biotelemetry-health-monitoring-space)<br>*(NASA Space Apps 2026)* | **Spaceflight Crew Health PWA** — Offline-first medical edge platform for orbital and deep-space missions featuring a 100 Hz Lead-II ECG oscilloscope, Three.js 3D body map, NASA OSDR/DONKI hazard modeling, Gemini Vision self-exams, and IndexedDB LOS sync. | React, TypeScript, Three.js, Dexie, FastAPI, Supabase, Gemini API |
 | [**MediaCrush**](https://github.com/rencelibrando/MediaCrush) | **Cross-Platform Media Compressor** — Compose Multiplatform compressor with non-blocking FFmpeg pipelines, hardware encoder detection, live metrics, and pause/resume/cancel controls across desktop, Android, and iOS. | Kotlin Multiplatform, Compose Multiplatform, Coroutines, FFmpeg |
 | [**infoma**](https://github.com/rencelibrando/infoma) | **Smart Bike Rental Platform** — Native Kotlin rider client and React 18 fleet admin portal featuring 2-sec background GPS tracking, QR unlock via Android Foreground Services, geofencing, and Firebase sync. | Kotlin, Android SDK, React 18, Google Maps SDK, Firebase |
