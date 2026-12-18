@@ -118,6 +118,44 @@ Built an **offline-first Progressive Web App (PWA) and FastAPI serverless medica
 
 ---
 
+## Self-Hosted Homelab & Network Architecture
+
+I self-host my production applications and AI/RAG infrastructure (**[CIVIL-LEX](https://github.com/rencelibrando/civilex-thesis)** and **[VectraForge](https://github.com/rencelibrando/VectraForge)**) on a bare-metal Linux home server built around **zero open router ports**, **SELinux & container hardening**, and **private-mesh-only administration**.
+
+### Homelab Stack at a Glance
+
+| Layer | Stack & Specifications | Role |
+| :--- | :--- | :--- |
+| **Host & Compute** | Fedora Linux 45 (`x86_64`), 12 CPU threads, 31 GiB RAM, SELinux `Enforcing` | Runs containerized API, web, and database stacks directly on bare metal without VM overhead |
+| **Tiered Storage** | OS/Container SSD + persistent `btrfs` HDD + dedicated backup staging mount | Separates fast container runtime I/O from stateful volumes and backup staging (`:Z` SELinux labels) |
+| **Public Ingress** | Cloudflare Tunnel (`cloudflared` on `edge-net`) + Cloudflare Access | Serves HTTPS apps with zero router port-forwarding and zero host-published container `ports:` |
+| **Private Mesh** | ZeroTier Layer-2 Encrypted VPN → Dedicated GPU Node (LM Studio / Gemma 4) | Isolates SSH, ops dashboards, and private GPU inference strictly inside the ZeroTier network |
+| **Network Zones** | `edge-net`, `*-internal`, `backup-net`, `civilex-supabase_default`, `vf-supabase_default` | Enforces 5-zone Docker bridge segmentation with per-project isolated Supabase/Postgres stacks |
+| **Observability** | Beszel, Uptime Kuma, Dozzle | Tracks host/container metrics, endpoint uptime checks, and live container logs |
+| **CI/CD & Recovery** | GitHub Actions → GHCR (`ghcr.io`), `systemd` (`homelab-stacks.service`), MinIO + Cloudflare R2 | Registry-only image pulls, ordered boot/shutdown (`--wait`), and local + offsite backups |
+
+```mermaid
+flowchart LR
+    Public["Public Users (HTTPS)"] -->|"Outbound Encrypted Tunnel"| CF["Cloudflare Tunnel (edge-net)"]
+    Admin["Admin / Ops & GPU Node"] <-->|"Private Encrypted Mesh"| ZT["ZeroTier VPN (Restricted Access)"]
+
+    subgraph Homelab["Bare-Metal Fedora 45 Server (SELinux Enforcing)"]
+        CF --> Apps["Web & API Gateways (No Host Ports)"]
+        Apps --> Internal["Isolated Internal Bridges & Per-App Supabase Stacks"]
+        ZT -->|"Restricted Admin & Inference"| Ops["SSH, Beszel, Dozzle, Uptime Kuma & GPU Link"]
+        Internal -->|"backup-net"| Backups["Local MinIO + Offsite Cloudflare R2"]
+    end
+```
+
+### Key Infrastructure & Security Decisions
+- **Multi-Network Docker & SELinux Isolation:** Traffic is segmented across dedicated Docker bridges (`edge-net`, `backup-net`, per-app `*-internal` bridges, and separate `civilex-supabase_default` / `vf-supabase_default` database networks). **SELinux** stays in **`Enforcing`** mode with `:Z` volume relabeling, paired with `read_only` root filesystems, `noexec,nosuid` `tmpfs` mounts, `no-new-privileges:true`, and CPU/RAM/log limits.
+- **ZeroTier Private Mesh & Compute/GPU Split:** The Fedora server handles CPU/API/database workloads while heavy LLM inference runs on a **dedicated GPU machine** bridged over **ZeroTier**. Admin access (SSH, **Beszel**, **Uptime Kuma**, **Dozzle**) and inference endpoints are restricted inside the ZeroTier network (with Cloudflare Access SSH proxy support for CI/CD)—never exposed to the public internet.
+- **Per-Project Isolated Database Stacks:** Each application runs against its own self-hosted Supabase stack (Envoy API gateway + PostgreSQL 17/`pgvector` + Storage) on an isolated network so schemas, pools, and storage remain decoupled.
+- **Tiered Storage, Ordered Boot & 3-2-1-Style Backups:** Stateful data lives on persistent `btrfs` HDD storage with a dedicated backup mount; `systemd` (`homelab-stacks.service`) boots database stacks before app stacks via `docker compose up -d --wait` and tears down in reverse order, while automated jobs archive dumps to local **MinIO** and offsite **Cloudflare R2**.
+- **Registry-Only CI/CD:** GitHub Actions builds and pushes images to `ghcr.io` and syncs only Compose manifests—keeping source code and builds off the production server.
+
+---
+
 ## GitHub Stats
 
 <div align="center">
